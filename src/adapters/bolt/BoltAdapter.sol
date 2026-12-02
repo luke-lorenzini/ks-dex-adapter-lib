@@ -8,9 +8,8 @@ import '../../libraries/TokenHelper.sol';
 
 import {TransientSlot} from 'openzeppelin-contracts/contracts/utils/TransientSlot.sol';
 
-/// @notice Swaps through a Bolt EVM Outpost liquidity pool. `tokenIn` is one of the pool's quote
-/// tokens and `tokenOut` its base token. The pool sends the base to `recipient` first, then calls
-/// `swapCallback` here, which pays the quote it is owed.
+/// @notice Swaps through a Bolt EVM Outpost liquidity pool. The pool sends the base to
+/// `recipient` first, then calls `swapCallback` here, which pays the quote it is owed.
 contract BoltAdapter is IBoltSwapCallback {
   using TokenHelper for address;
   using CalldataDecoder for bytes;

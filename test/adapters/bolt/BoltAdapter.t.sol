@@ -4,6 +4,7 @@ pragma solidity ^0.8.0;
 import 'forge-std/Test.sol';
 
 import 'src/adapters/bolt/BoltAdapter.sol';
+import 'src/libraries/TokenHelper.sol';
 
 contract BoltAdapterForkTest is Test {
   using TokenHelper for address;

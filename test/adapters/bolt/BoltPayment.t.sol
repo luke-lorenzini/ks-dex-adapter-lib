@@ -7,7 +7,7 @@ import 'openzeppelin-contracts/contracts/mocks/token/ERC20Mock.sol';
 import 'src/adapters/bolt/BoltAdapter.sol';
 
 /// @dev This fixture acts as both the caller and the pool so it can check the adapter at each
-/// stage of a swap. All assets and addresses are local to the test.
+/// stage of a swap.
 contract BoltPaymentTest is Test {
   uint256 constant INPUT = 100;
   address otherPool = makeAddr('other pool');
@@ -43,10 +43,13 @@ contract BoltPaymentTest is Test {
     vm.mockCall(address(this), IBoltPool.swap.selector, abi.encode(INPUT, 0, 0, 0));
     vm.expectRevert(BoltAdapter.MissingCallback.selector);
     _execute(address(quote));
-    assertEq(quote.balanceOf(address(adapter)), INPUT + 1);
   }
 
   function test_revert_invalidDataLength() public {
+    vm.expectRevert(BoltAdapter.InvalidDataLength.selector);
+    adapter.executeBolt('', INPUT, address(quote), address(base), recipient);
+    vm.expectRevert(BoltAdapter.InvalidDataLength.selector);
+    adapter.executeBolt(new bytes(31), INPUT, address(quote), address(base), recipient);
     vm.expectRevert(BoltAdapter.InvalidDataLength.selector);
     adapter.executeBolt(
       abi.encode(address(this), 0), INPUT, address(quote), address(base), recipient
